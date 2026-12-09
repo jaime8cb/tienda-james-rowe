@@ -1,0 +1,1223 @@
+\<!doctype html>
+\<html lang="es">
+\<head>
+&#x20; \<meta charset="UTF-8" />
+&#x20; \<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+&#x20; \<title>James Rowe — JR8\</title>
+
+&#x20; \<meta name="description" content="Web corporativa premium: diseño a medida, webs, redes y marca de ropa. JR8 / James Rowe. Est. 2026." />
+&#x20; \<meta property="og:title" content="James Rowe — JR8" />
+&#x20; \<meta property="og:description" content="Web corporativa premium: tecnología, creatividad y exclusividad." />
+&#x20; \<meta property="og:type" content="website" />
+
+&#x20; \<style>
+&#x20;   :root{
+&#x20;     \--bg0:#07070b;
+&#x20;     \--bg1:#0b0b14;
+&#x20;     \--card:rgba(255,255,255,.03);
+&#x20;     \--card2:rgba(0,0,0,.18);
+&#x20;     \--line:rgba(233,233,242,.14);
+&#x20;     \--text:#e9e9f2;
+&#x20;     \--muted:rgba(233,233,242,.72);
+&#x20;     \--gold:#d7c7a4;
+&#x20;     \--beige:#d8cbb3;
+&#x20;     \--silver:#e7eaef;
+&#x20;     \--radius:18px;
+&#x20;     \--radius2:26px;
+&#x20;     \--shadow:0 24px 90px rgba(0,0,0,.55);
+&#x20;     \--max:1180px;
+
+&#x20;     \--serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+&#x20;     \--sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+&#x20;   }
+
+&#x20;   \*{ box-sizing:border-box; }
+&#x20;   html,body{ height:100%; }
+&#x20;   body{
+&#x20;     margin:0;
+&#x20;     font-family:var(--serif);
+&#x20;     color:var(--text);
+&#x20;     overflow-x:hidden;
+&#x20;     background:
+&#x20;       radial-gradient(1200px 600px at 30% -10%, rgba(255,255,255,.05), transparent 55%),
+&#x20;       radial-gradient(1000px 500px at 90% 0%, rgba(215,199,164,.08), transparent 55%),
+&#x20;       linear-gradient(180deg, var(--bg0), var(--bg1));
+&#x20;   }
+&#x20;   a{ color:inherit; text-decoration:none; }
+&#x20;   img{ max-width:100%; display:block; }
+
+&#x20;   .container{
+&#x20;     width:min(var(--max), calc(100% - 40px));
+&#x20;     margin:0 auto;
+&#x20;   }
+
+&#x20;   /\* NAV \*/
+&#x20;   .nav{
+&#x20;     position:fixed;
+&#x20;     inset:0 0 auto 0;
+&#x20;     height:84px;
+&#x20;     z-index:60;
+&#x20;     background: rgba(8,8,14,.55);
+&#x20;     backdrop-filter: blur(12px);
+&#x20;     border-bottom:1px solid rgba(233,233,242,.08);
+&#x20;   }
+&#x20;   .navInner{
+&#x20;     height:100%;
+&#x20;     display:flex;
+&#x20;     align-items:center;
+&#x20;     justify-content:space-between;
+&#x20;     gap:14px;
+&#x20;   }
+&#x20;   .brandRow{
+&#x20;     display:flex;
+&#x20;     align-items:center;
+&#x20;     gap:12px;
+&#x20;     min-width: 240px;
+&#x20;   }
+&#x20;   .brandMark{
+&#x20;     width:44px;height:44px;
+&#x20;     border-radius:14px;
+&#x20;     border:1px solid rgba(233,233,242,.16);
+&#x20;     background: rgba(0,0,0,.2);
+&#x20;     display:grid;
+&#x20;     place-items:center;
+&#x20;     box-shadow: 0 10px 25px rgba(0,0,0,.25);
+&#x20;   }
+&#x20;   .brandMark span{
+&#x20;     font-family:var(--sans);
+&#x20;     font-weight:900;
+&#x20;     letter-spacing:.08em;
+&#x20;   }
+&#x20;   .brandText{ line-height:1.05; }
+&#x20;   .brandText .t1{
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:12px;
+&#x20;     letter-spacing:.26em;
+&#x20;     color:rgba(233,233,242,.85);
+&#x20;     text-transform:uppercase;
+&#x20;   }
+&#x20;   .brandText .t2{
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:14px;
+&#x20;     letter-spacing:.2em;
+&#x20;     color:rgba(233,233,242,.92);
+&#x20;     text-transform:uppercase;
+&#x20;     margin-top:2px;
+&#x20;   }
+
+&#x20;   .navLinks{
+&#x20;     display:flex;
+&#x20;     gap:18px;
+&#x20;     align-items:center;
+&#x20;   }
+&#x20;   .navLinks a{
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:13px;
+&#x20;     letter-spacing:.08em;
+&#x20;     color:rgba(233,233,242,.78);
+&#x20;     padding:10px 12px;
+&#x20;     border-radius:999px;
+&#x20;     transition:.25s ease;
+&#x20;     border:1px solid transparent;
+&#x20;     white-space:nowrap;
+&#x20;   }
+&#x20;   .navLinks a:hover{
+&#x20;     background: rgba(233,233,242,.08);
+&#x20;     color: rgba(233,233,242,.98);
+&#x20;     border-color: rgba(233,233,242,.12);
+&#x20;     transform: translateY(-1px);
+&#x20;   }
+
+&#x20;   .navCtas{ display:flex; gap:10px; align-items:center; }
+&#x20;   .btn{
+&#x20;     display:inline-flex;
+&#x20;     align-items:center;
+&#x20;     justify-content:center;
+&#x20;     gap:10px;
+&#x20;     padding:12px 16px;
+&#x20;     border-radius:999px;
+&#x20;     border:1px solid rgba(233,233,242,.18);
+&#x20;     background: rgba(0,0,0,.08);
+&#x20;     color: rgba(233,233,242,.92);
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:13px;
+&#x20;     letter-spacing:.06em;
+&#x20;     cursor:pointer;
+&#x20;     transition: transform .15s ease, background .25s ease, border-color .25s ease;
+&#x20;     user-select:none;
+&#x20;   }
+&#x20;   .btn:hover{
+&#x20;     transform: translateY(-1px);
+&#x20;     background: rgba(233,233,242,.08);
+&#x20;     border-color: rgba(233,233,242,.3);
+&#x20;   }
+&#x20;   .btnPrimary{
+&#x20;     background: linear-gradient(135deg, rgba(215,199,164,.16), rgba(233,233,242,.08));
+&#x20;     border-color: rgba(215,199,164,.35);
+&#x20;   }
+&#x20;   .btnGold{
+&#x20;     border-color: rgba(215,199,164,.55);
+&#x20;     background: rgba(215,199,164,.1);
+&#x20;   }
+
+&#x20;   main{ padding-top:84px; }
+
+&#x20;   /\* HERO \*/
+&#x20;   .hero{ padding:42px 0 18px; }
+&#x20;   .heroGrid{
+&#x20;     display:grid;
+&#x20;     grid-template-columns:1.2fr .8fr;
+&#x20;     gap:18px;
+&#x20;     align-items:stretch;
+&#x20;   }
+&#x20;   .heroLeft{
+&#x20;     position:relative;
+&#x20;     border-radius: var(--radius2);
+&#x20;     overflow:hidden;
+&#x20;     border:1px solid rgba(233,233,242,.1);
+&#x20;     background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01));
+&#x20;     box-shadow: var(--shadow);
+&#x20;     min-height: 540px;
+&#x20;   }
+&#x20;   .heroBg{
+&#x20;     position:absolute; inset:0;
+&#x20;     background-size:cover;
+&#x20;     background-position:center;
+&#x20;     filter: contrast(1.05) saturate(1.05);
+&#x20;     transform: scale(1.03);
+&#x20;     opacity:.92;
+&#x20;   }
+&#x20;   .heroOverlay{
+&#x20;     position:absolute; inset:0;
+&#x20;     background:
+&#x20;       radial-gradient(700px 420px at 20% 10%, rgba(255,255,255,.08), transparent 55%),
+&#x20;       linear-gradient(90deg, rgba(0,0,0,.6), rgba(0,0,0,.12));
+&#x20;   }
+&#x20;   .heroContent{
+&#x20;     position:relative;
+&#x20;     padding:34px;
+&#x20;     height:100%;
+&#x20;     display:flex;
+&#x20;     flex-direction:column;
+&#x20;     justify-content:flex-end;
+&#x20;     gap:14px;
+&#x20;   }
+&#x20;   .kicker{
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:12px;
+&#x20;     letter-spacing:.26em;
+&#x20;     text-transform:uppercase;
+&#x20;     color:rgba(233,233,242,.8);
+&#x20;   }
+&#x20;   .heroTitle{
+&#x20;     margin:0;
+&#x20;     font-size:56px;
+&#x20;     letter-spacing:.04em;
+&#x20;     line-height:1.02;
+&#x20;     font-family:var(--serif);
+&#x20;   }
+&#x20;   .heroSub{
+&#x20;     margin:0;
+&#x20;     max-width:560px;
+&#x20;     color:rgba(233,233,242,.78);
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:18px;
+&#x20;     line-height:1.55;
+&#x20;   }
+&#x20;   .heroCtas{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+&#x20;   .badges{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+&#x20;   .badge{
+&#x20;     border:1px solid rgba(233,233,242,.16);
+&#x20;     background: rgba(0,0,0,.15);
+&#x20;     border-radius:999px;
+&#x20;     padding:10px 12px;
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:12px;
+&#x20;     color:rgba(233,233,242,.83);
+&#x20;     letter-spacing:.06em;
+&#x20;     white-space:nowrap;
+&#x20;   }
+
+&#x20;   .heroRight{
+&#x20;     display:flex;
+&#x20;     flex-direction:column;
+&#x20;     gap:14px;
+&#x20;   }
+&#x20;   .card{
+&#x20;     border-radius: var(--radius2);
+&#x20;     background: rgba(255,255,255,.03);
+&#x20;     border:1px solid rgba(233,233,242,.1);
+&#x20;     box-shadow: 0 20px 60px rgba(0,0,0,.35);
+&#x20;     overflow:hidden;
+&#x20;   }
+&#x20;   .cardPad{ padding:18px; }
+
+&#x20;   .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+&#x20;   .tiny{
+&#x20;     padding:14px;
+&#x20;     border-radius:18px;
+&#x20;     border:1px solid rgba(233,233,242,.12);
+&#x20;     background: rgba(0,0,0,.12);
+&#x20;     min-height: 120px;
+&#x20;   }
+&#x20;   .tiny .h{
+&#x20;     font-family:var(--sans);
+&#x20;     letter-spacing:.12em;
+&#x20;     font-size:12px;
+&#x20;     color:rgba(233,233,242,.9);
+&#x20;     text-transform:uppercase;
+&#x20;   }
+&#x20;   .tiny .p{
+&#x20;     margin-top:8px;
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:13px;
+&#x20;     color:rgba(233,233,242,.72);
+&#x20;     line-height:1.5;
+&#x20;   }
+
+&#x20;   .section{ padding:26px 0; }
+&#x20;   .sectionHead{
+&#x20;     display:flex;
+&#x20;     align-items:flex-end;
+&#x20;     justify-content:space-between;
+&#x20;     gap:16px;
+&#x20;     margin-bottom:14px;
+&#x20;   }
+&#x20;   .sectionTitle{
+&#x20;     margin:0;
+&#x20;     font-size:28px;
+&#x20;     letter-spacing:.04em;
+&#x20;   }
+&#x20;   .sectionLead{
+&#x20;     margin:0;
+&#x20;     max-width:610px;
+&#x20;     color:rgba(233,233,242,.74);
+&#x20;     font-family:var(--sans);
+&#x20;     line-height:1.55;
+&#x20;     font-size:15px;
+&#x20;   }
+
+&#x20;   .split{
+&#x20;     display:grid;
+&#x20;     grid-template-columns: 1fr 1fr;
+&#x20;     gap:16px;
+&#x20;   }
+&#x20;   .panel{
+&#x20;     border-radius: var(--radius2);
+&#x20;     border:1px solid rgba(233,233,242,.1);
+&#x20;     background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+&#x20;     overflow:hidden;
+&#x20;   }
+&#x20;   .imgPanel{
+&#x20;     min-height:360px;
+&#x20;     background-size:cover;
+&#x20;     background-position:center;
+&#x20;     position:relative;
+&#x20;   }
+&#x20;   .imgPanel::after{
+&#x20;     content:"";
+&#x20;     position:absolute; inset:0;
+&#x20;     background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.1));
+&#x20;   }
+&#x20;   .panelPad{ padding:22px; position:relative; z-index:2; }
+
+&#x20;   .sep{
+&#x20;     border:0;height:1px;
+&#x20;     background: rgba(233,233,242,.12);
+&#x20;     margin:16px 0;
+&#x20;   }
+&#x20;   .listBul{
+&#x20;     margin:0;
+&#x20;     padding-left:18px;
+&#x20;     color:rgba(233,233,242,.78);
+&#x20;     font-family:var(--sans);
+&#x20;     line-height:1.65;
+&#x20;     font-size:14px;
+&#x20;   }
+
+&#x20;   /\* SERVICES cards \*/
+&#x20;   .cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+&#x20;   .cardService{
+&#x20;     border-radius: var(--radius2);
+&#x20;     border:1px solid rgba(233,233,242,.1);
+&#x20;     background: rgba(0,0,0,.16);
+&#x20;     overflow:hidden;
+&#x20;     transition: transform .2s ease, border-color .2s ease;
+&#x20;   }
+&#x20;   .cardService:hover{
+&#x20;     transform: translateY(-3px);
+&#x20;     border-color: rgba(215,199,164,.4);
+&#x20;   }
+&#x20;   .topImg{
+&#x20;     height:190px;
+&#x20;     background-size:cover;
+&#x20;     background-position:center;
+&#x20;     position:relative;
+&#x20;   }
+&#x20;   .topImg::after{
+&#x20;     content:"";
+&#x20;     position:absolute; inset:0;
+&#x20;     background:
+&#x20;       radial-gradient(400px 220px at 20% 10%, rgba(255,255,255,.1), transparent 55%),
+&#x20;       linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.6));
+&#x20;   }
+&#x20;   .serviceBody{ padding:18px; }
+&#x20;   .name{
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:15px;
+&#x20;     letter-spacing:.14em;
+&#x20;     color:rgba(233,233,242,.92);
+&#x20;     text-transform:uppercase;
+&#x20;   }
+&#x20;   .desc{
+&#x20;     margin-top:10px;
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:14px;
+&#x20;     line-height:1.6;
+&#x20;     color:rgba(233,233,242,.74);
+&#x20;   }
+&#x20;   .ctaRow{ margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+&#x20;   /\* Portfolio gallery \*/
+&#x20;   .galleryGrid{
+&#x20;     display:grid;
+&#x20;     grid-template-columns:repeat(12,1fr);
+&#x20;     gap:12px;
+&#x20;   }
+&#x20;   .gItem{
+&#x20;     grid-column:span 4;
+&#x20;     border-radius: var(--radius2);
+&#x20;     border:1px solid rgba(233,233,242,.1);
+&#x20;     background: rgba(0,0,0,.18);
+&#x20;     overflow:hidden;
+&#x20;     min-height: 255px;
+&#x20;     position:relative;
+&#x20;     cursor:pointer;
+&#x20;   }
+&#x20;   .gBg{
+&#x20;     position:absolute; inset:0;
+&#x20;     background-size:cover;
+&#x20;     background-position:center;
+&#x20;     transform:scale(1.02);
+&#x20;     opacity:.95;
+&#x20;     filter:contrast(1.03);
+&#x20;   }
+&#x20;   .gItem::after{
+&#x20;     content:"";
+&#x20;     position:absolute; inset:0;
+&#x20;     background: linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.75));
+&#x20;   }
+&#x20;   .cap{
+&#x20;     position:absolute; left:16px; right:16px; bottom:14px;
+&#x20;     z-index:2;
+&#x20;   }
+&#x20;   .cap .t{
+&#x20;     font-family:var(--sans);
+&#x20;     letter-spacing:.12em;
+&#x20;     font-size:12px;
+&#x20;     color:rgba(233,233,242,.88);
+&#x20;     text-transform:uppercase;
+&#x20;   }
+&#x20;   .cap .s{
+&#x20;     margin-top:6px;
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:14px;
+&#x20;     color:rgba(233,233,242,.74);
+&#x20;     line-height:1.4;
+&#x20;   }
+
+&#x20;   /\* Shop \*/
+&#x20;   .productsGrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+&#x20;   .productCard{
+&#x20;     border-radius: var(--radius2);
+&#x20;     border:1px solid rgba(233,233,242,.1);
+&#x20;     background: rgba(0,0,0,.16);
+&#x20;     overflow:hidden;
+&#x20;     display:flex;
+&#x20;     flex-direction:column;
+&#x20;     min-height: 460px;
+&#x20;   }
+&#x20;   .productImg{
+&#x20;     height:230px;
+&#x20;     background-size:cover;
+&#x20;     background-position:center;
+&#x20;   }
+&#x20;   .productPad{ padding:18px; display:flex; flex-direction:column; gap:10px; flex:1; }
+&#x20;   .productTitle{
+&#x20;     font-family:var(--sans);
+&#x20;     letter-spacing:.12em;
+&#x20;     font-size:13px;
+&#x20;     color:rgba(233,233,242,.9);
+&#x20;     text-transform:uppercase;
+&#x20;   }
+&#x20;   .metaRow{
+&#x20;     display:flex;
+&#x20;     align-items:center;
+&#x20;     justify-content:space-between;
+&#x20;     gap:10px;
+&#x20;     margin-top:4px;
+&#x20;     font-family:var(--sans);
+&#x20;     color:rgba(233,233,242,.74);
+&#x20;   }
+&#x20;   .price{
+&#x20;     color:rgba(215,199,164,.95);
+&#x20;     font-weight:800;
+&#x20;     letter-spacing:.02em;
+&#x20;     font-size:18px;
+&#x20;   }
+&#x20;   .notice{
+&#x20;     margin:0;
+&#x20;     color:rgba(233,233,242,.74);
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:13px;
+&#x20;     line-height:1.6;
+&#x20;     margin-top:10px;
+&#x20;   }
+
+&#x20;   /\* Modal \*/
+&#x20;   .modalBackdrop{
+&#x20;     position:fixed; inset:0;
+&#x20;     background: rgba(0,0,0,.6);
+&#x20;     backdrop-filter: blur(10px);
+&#x20;     display:flex;
+&#x20;     align-items:center;
+&#x20;     justify-content:center;
+&#x20;     padding:18px;
+&#x20;     z-index:90;
+&#x20;   }
+&#x20;   .modal{
+&#x20;     width:min(980px,100%);
+&#x20;     border-radius:26px;
+&#x20;     border:1px solid rgba(233,233,242,.14);
+&#x20;     background: rgba(10,10,16,.92);
+&#x20;     overflow:hidden;
+&#x20;     box-shadow: 0 40px 130px rgba(0,0,0,.7);
+&#x20;   }
+&#x20;   .modalTop{
+&#x20;     display:flex;
+&#x20;     align-items:center;
+&#x20;     justify-content:space-between;
+&#x20;     gap:12px;
+&#x20;     padding:14px 16px;
+&#x20;     border-bottom:1px solid rgba(233,233,242,.12);
+&#x20;   }
+&#x20;   .modalTop .x{
+&#x20;     border:1px solid rgba(233,233,242,.18);
+&#x20;     background: rgba(0,0,0,.2);
+&#x20;     color:rgba(233,233,242,.9);
+&#x20;     border-radius:999px;
+&#x20;     padding:10px 12px;
+&#x20;     cursor:pointer;
+&#x20;     font-family:var(--sans);
+&#x20;   }
+&#x20;   .modalBody{ padding:14px; }
+&#x20;   .modalImg{
+&#x20;     border-radius:20px;
+&#x20;     overflow:hidden;
+&#x20;     border:1px solid rgba(233,233,242,.1);
+&#x20;     background:#000;
+&#x20;   }
+
+&#x20;   /\* Contact \*/
+&#x20;   .formGrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+&#x20;   .field{ display:flex; flex-direction:column; gap:8px; }
+&#x20;   .label{
+&#x20;     font-family:var(--sans);
+&#x20;     font-size:13px;
+&#x20;     color:rgba(233,233,242,.8);
+&#x20;     letter-spacing:.06em;
+&#x20;   }
+&#x20;   .input, .textarea{
+&#x20;     width:100%;
+&#x20;     border-radius:16px;
+&#x20;     border:1px solid rgba(233,233,242,.16);
+&#x20;     background: rgba(0,0,0,.2);
+&#x20;     color:rgba(233,233,242,.95);
+&#x20;     padding:12px;
+&#x20;     outline:none;
+&#x20;     font-family:var(--sans);
+&#x20;   }
+&#x20;   .textarea{ min-height:120px; resize:vertical; grid-column: 1 / -1; }
+&#x20;   .footer{
+&#x20;     padding:36px 0 44px;
+&#x20;     border-top:1px solid rgba(233,233,242,.08);
+&#x20;     margin-top:28px;
+&#x20;   }
+&#x20;   .footerGrid{
+&#x20;     display:grid;
+&#x20;     grid-template-columns:1.2fr .8fr;
+&#x20;     gap:16px;
+&#x20;     align-items:start;
+&#x20;   }
+&#x20;   .footText{
+&#x20;     color:rgba(233,233,242,.7);
+&#x20;     font-family:var(--sans);
+&#x20;     line-height:1.7;
+&#x20;     font-size:14px;
+&#x20;     margin:8px 0 0;
+&#x20;   }
+&#x20;   .footLinks{
+&#x20;     display:flex;
+&#x20;     flex-direction:column;
+&#x20;     gap:10px;
+&#x20;     align-items:flex-end;
+&#x20;   }
+&#x20;   .footLinks a{
+&#x20;     font-family:var(--sans);
+&#x20;     letter-spacing:.06em;
+&#x20;     font-size:13px;
+&#x20;     color:rgba(233,233,242,.75);
+&#x20;     border:1px solid rgba(233,233,242,.12);
+&#x20;     background: rgba(0,0,0,.12);
+&#x20;     padding:10px 14px;
+&#x20;     border-radius:999px;
+&#x20;     transition:.2s ease;
+&#x20;   }
+&#x20;   .footLinks a:hover{ transform: translateY(-1px); border-color: rgba(215,199,164,.4); }
+
+&#x20;   /\* Responsive \*/
+&#x20;   @media (max-width: 980px){
+&#x20;     .heroGrid{ grid-template-columns:1fr; }
+&#x20;     .cards3{ grid-template-columns:1fr; }
+&#x20;     .split{ grid-template-columns:1fr; }
+&#x20;     .galleryGrid{ gap:10px; }
+&#x20;     .gItem{ grid-column: span 12; min-height:220px; }
+&#x20;     .productsGrid{ grid-template-columns:1fr; }
+&#x20;     .navLinks{ display:none; }
+&#x20;     .brandRow{ min-width: unset; }
+&#x20;     .footerGrid{ grid-template-columns:1fr; }
+&#x20;     .footLinks{ align-items:flex-start; }
+&#x20;     .formGrid{ grid-template-columns:1fr; }
+&#x20;   }
+&#x20; \</style>
+\</head>
+
+\<body>
+&#x20; \<header class="nav" role="navigation" aria-label="Menú superior">
+&#x20;   \<div class="container navInner">
+&#x20;     \<div class="brandRow">
+&#x20;       \<div class="brandMark" aria-hidden="true">\<span>JR8\</span>\</div>
+&#x20;       \<div class="brandText">
+&#x20;         \<div class="t1">JAMES\</div>
+&#x20;         \<div class="t2">ROWE\</div>
+&#x20;       \</div>
+&#x20;     \</div>
+
+&#x20;     \<nav class="navLinks" aria-label="Secciones">
+&#x20;       \<a href="#inicio">Inicio\</a>
+&#x20;       \<a href="#sobre">Sobre\</a>
+&#x20;       \<a href="#servicios">Servicios\</a>
+&#x20;       \<a href="#proyectos">Proyectos\</a>
+&#x20;       \<a href="#marcas">Marcas\</a>
+&#x20;       \<a href="#ropa">Ropa\</a>
+&#x20;       \<a href="#contacto">Contacto\</a>
+&#x20;     \</nav>
+
+&#x20;     \<div class="navCtas">
+&#x20;       \<a class="btn btnPrimary" href="#ropa">Comprar\</a>
+&#x20;       \<a class="btn btnGold" href="#contacto">Contratar\</a>
+&#x20;     \</div>
+&#x20;   \</div>
+&#x20; \</header>
+
+&#x20; \<main>
+&#x20;   \<!-- A. INICIO -->
+&#x20;   \<section id="inicio" class="hero">
+&#x20;     \<div class="container">
+&#x20;       \<div class="heroGrid">
+&#x20;         \<div class="heroLeft">
+&#x20;           \<!-- Sustituye images/hero.jpg con tu imagen “JR8” premium -->
+&#x20;           \<div class="heroBg" style="background-image:url('images/hero.jpg')">\</div>
+&#x20;           \<div class="heroOverlay">\</div>
+
+&#x20;           \<div class="heroContent">
+&#x20;             \<div class="kicker">JR8 · JAMES ROWE · EST. 2026\</div>
+&#x20;             \<h1 class="heroTitle">JR8\</h1>
+&#x20;             \<p class="heroSub">
+&#x20;               Web corporativa premium y servicios creativos. Identidad, tecnología y una experiencia pensada para que te elijan.
+&#x20;             \</p>
+
+&#x20;             \<div class="heroCtas">
+&#x20;               \<a class="btn btnGold" href="#contacto">Contactar\</a>
+&#x20;               \<a class="btn btnPrimary" href="#servicios">Conocer servicios\</a>
+&#x20;               \<a class="btn" href="#proyectos">Ver portfolio\</a>
+&#x20;             \</div>
+
+&#x20;             \<div class="badges" aria-label="Características">
+&#x20;               \<div class="badge">Diseño a medida\</div>
+&#x20;               \<div class="badge">Adaptado a móviles\</div>
+&#x20;               \<div class="badge">Confianza & exclusividad\</div>
+&#x20;             \</div>
+&#x20;           \</div>
+&#x20;         \</div>
+
+&#x20;         \<div class="heroRight">
+&#x20;           \<div class="card cardPad">
+&#x20;             \<div class="kicker" style="margin-bottom:10px;">Servicios\</div>
+&#x20;             \<div class="grid2">
+&#x20;               \<div class="tiny">
+&#x20;                 \<div class="h">PÁGINAS WEB\</div>
+&#x20;                 \<div class="p">Diseño a medida, performance y experiencia para conversión.\</div>
+&#x20;                 \<div style="margin-top:12px;">
+&#x20;                   \<a class="btn" style="padding:10px 12px;" href="#contacto">Empezar\</a>
+&#x20;                 \</div>
+&#x20;               \</div>
+
+&#x20;               \<div class="tiny">
+&#x20;                 \<div class="h">REDES SOCIALES\</div>
+&#x20;                 \<div class="p">Contenido y estrategia con coherencia visual y objetivos.\</div>
+&#x20;                 \<div style="margin-top:12px;">
+&#x20;                   \<a class="btn" style="padding:10px 12px;" href="#contacto">Empezar\</a>
+&#x20;                 \</div>
+&#x20;               \</div>
+
+&#x20;               \<div class="tiny">
+&#x20;                 \<div class="h">MARCA DE ROPA\</div>
+&#x20;                 \<div class="p">Estilo y calidad para convertir ideas en una línea con identidad.\</div>
+&#x20;                 \<div style="margin-top:12px;">
+&#x20;                   \<a class="btn btnGold" style="padding:10px 12px;" href="#ropa">Ver\</a>
+&#x20;                 \</div>
+&#x20;               \</div>
+
+&#x20;               \<div class="tiny">
+&#x20;                 \<div class="h">ESTAMOS EMPEZANDO\</div>
+&#x20;                 \<div class="p">Un enfoque fresco, exclusivo y listo para crecer contigo.\</div>
+&#x20;                 \<div style="margin-top:12px;">
+&#x20;                   \<a class="btn btnPrimary" style="padding:10px 12px;" href="#sobre">Más\</a>
+&#x20;                 \</div>
+&#x20;               \</div>
+&#x20;             \</div>
+&#x20;           \</div>
+
+&#x20;           \<div class="card cardPad">
+&#x20;             \<div class="kicker" style="margin-bottom:10px;">Acceso rápido\</div>
+&#x20;             \<div style="display:flex; flex-wrap:wrap; gap:10px;">
+&#x20;               \<a class="btn btnPrimary" href="#proyectos">Proyectos\</a>
+&#x20;               \<a class="btn" href="#marcas">Marcas\</a>
+&#x20;               \<a class="btn btnGold" href="#contacto">Email / IG\</a>
+&#x20;             \</div>
+&#x20;             \<p class="notice" style="margin-top:12px;">
+&#x20;               Respuesta rápida. Estética premium. Ejecución real.
+&#x20;             \</p>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</div>
+&#x20;     \</div>
+&#x20;   \</section>
+
+&#x20;   \<!-- B. SOBRE NOSOTROS -->
+&#x20;   \<section id="sobre" class="section">
+&#x20;     \<div class="container">
+&#x20;       \<div class="sectionHead">
+&#x20;         \<h2 class="sectionTitle">Sobre nosotros\</h2>
+&#x20;         \<p class="sectionLead">
+&#x20;           Creamos una identidad digital coherente: diseño premium, tecnología y experiencia de usuario enfocada en convertir.
+&#x20;         \</p>
+&#x20;       \</div>
+
+&#x20;       \<div class="split">
+&#x20;         \<div class="panel">
+&#x20;           \<div class="panelPad">
+&#x20;             \<div class="kicker">FILOSOFÍA\</div>
+&#x20;             \<h3 class="sectionTitle" style="font-size:22px; margin:10px 0 0;">Innovación con carácter\</h3>
+&#x20;             \<p class="sectionLead" style="margin-top:10px; font-size:15px;">
+&#x20;               Nuestro objetivo es que tu marca se sienta exclusiva desde el primer segundo: estética, velocidad y mensaje claro.
+&#x20;             \</p>
+&#x20;             \<hr class="sep">
+&#x20;             \<ul class="listBul">
+&#x20;               \<li>Diseño moderno y minimalista (pero con identidad propia).\</li>
+&#x20;               \<li>Animaciones suaves y transiciones elegantes.\</li>
+&#x20;               \<li>Mobile-first: pensado para pantallas reales.\</li>
+&#x20;               \<li>SEO básico y estructura preparada para ampliaciones.\</li>
+&#x20;             \</ul>
+&#x20;             \<div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
+&#x20;               \<a class="btn btnPrimary" href="#servicios">Ver servicios\</a>
+&#x20;               \<a class="btn btnGold" href="#ropa">Ir a Ropa\</a>
+&#x20;             \</div>
+&#x20;           \</div>
+&#x20;         \</div>
+
+&#x20;         \<div class="panel imgPanel" style="background-image:url('images/promo.jpg')">
+&#x20;           \<div class="panelPad">
+&#x20;             \<div class="kicker">IDENTIDAD\</div>
+&#x20;             \<h3 class="sectionTitle" style="font-size:22px; margin:10px 0 0;">JR8 / JAMES ROWE\</h3>
+&#x20;             \<p class="sectionLead" style="margin-top:10px; font-size:15px;">
+&#x20;               Negro carbón, plata metálica y acentos beige. Sensación premium, brillo controlado y composición editorial.
+&#x20;             \</p>
+&#x20;             \<div class="badges" style="margin-top:16px;">
+&#x20;               \<div class="badge">Tecnología\</div>
+&#x20;               \<div class="badge">Creatividad\</div>
+&#x20;               \<div class="badge">Confianza\</div>
+&#x20;             \</div>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</div>
+&#x20;     \</div>
+&#x20;   \</section>
+
+&#x20;   \<!-- C. SERVICIOS -->
+&#x20;   \<section id="servicios" class="section">
+&#x20;     \<div class="container">
+&#x20;       \<div class="sectionHead">
+&#x20;         \<h2 class="sectionTitle">Servicios\</h2>
+&#x20;         \<p class="sectionLead">
+&#x20;           Tres líneas claras: webs, redes y marca de ropa. Cada una con enfoque en conversión.
+&#x20;         \</p>
+&#x20;       \</div>
+
+&#x20;       \<div class="cards3">
+&#x20;         \<article class="cardService">
+&#x20;           \<div class="topImg" style="background-image:url('images/service.jpg')">\</div>
+&#x20;           \<div class="serviceBody">
+&#x20;             \<div class="name">PÁGINAS WEB\</div>
+&#x20;             \<div class="desc">
+&#x20;               Web corporativa con estética premium, estructura cuidada, responsive real y base SEO para que tu negocio se vea y convierta.
+&#x20;             \</div>
+&#x20;             \<hr class="sep">
+&#x20;             \<ul class="listBul">
+&#x20;               \<li>Diseño a medida\</li>
+&#x20;               \<li>Optimización y SEO básico\</li>
+&#x20;               \<li>Adaptación a móviles\</li>
+&#x20;             \</ul>
+&#x20;             \<div class="ctaRow">
+&#x20;               \<a class="btn btnPrimary" href="#contacto">Contactar\</a>
+&#x20;               \<a class="btn" href="#proyectos">Ver ejemplo\</a>
+&#x20;             \</div>
+&#x20;           \</div>
+&#x20;         \</article>
+
+&#x20;         \<article class="cardService">
+&#x20;           \<div class="topImg" style="background-image:url('images/service.jpg')">\</div>
+&#x20;           \<div class="serviceBody">
+&#x20;             \<div class="name">REDES SOCIALES\</div>
+&#x20;             \<div class="desc">
+&#x20;               Estrategia y contenido con coherencia visual. Tu marca aparece con consistencia y con mensajes alineados a objetivos.
+&#x20;             \</div>
+&#x20;             \<hr class="sep">
+&#x20;             \<ul class="listBul">
+&#x20;               \<li>Estrategia\</li>
+&#x20;               \<li>Contenido\</li>
+&#x20;               \<li>Consistencia de marca\</li>
+&#x20;             \</ul>
+&#x20;             \<div class="ctaRow">
+&#x20;               \<a class="btn btnPrimary" href="#contacto">Contactar\</a>
+&#x20;               \<a class="btn" href="#proyectos">Ver portfolio\</a>
+&#x20;             \</div>
+&#x20;           \</div>
+&#x20;         \</article>
+
+&#x20;         \<article class="cardService">
+&#x20;           \<div class="topImg" style="background-image:url('images/coleccion.jpg')">\</div>
+&#x20;           \<div class="serviceBody">
+&#x20;             \<div class="name">MARCA DE ROPA\</div>
+&#x20;             \<div class="desc">
+&#x20;               Estilo y calidad: branding, diseño, presentación de colección y piezas para transformar tu idea en una línea vendible.
+&#x20;             \</div>
+&#x20;             \<hr class="sep">
+&#x20;             \<ul class="listBul">
+&#x20;               \<li>Branding\</li>
+&#x20;               \<li>Diseño y materiales\</li>
+&#x20;               \<li>Colecciones\</li>
+&#x20;             \</ul>
+&#x20;             \<div class="ctaRow">
+&#x20;               \<a class="btn btnGold" href="#ropa">Ir a Ropa\</a>
+&#x20;               \<a class="btn" href="#marcas">Ver marcas\</a>
+&#x20;             \</div>
+&#x20;           \</div>
+&#x20;         \</article>
+&#x20;       \</div>
+&#x20;     \</div>
+&#x20;   \</section>
+
+&#x20;   \<!-- D. PROYECTOS Y PORTFOLIO -->
+&#x20;   \<section id="proyectos" class="section">
+&#x20;     \<div class="container">
+&#x20;       \<div class="sectionHead">
+&#x20;         \<h2 class="sectionTitle">Proyectos y portfolio\</h2>
+&#x20;         \<p class="sectionLead">
+&#x20;           Galería profesional con ampliación. Cuando tengas más capturas, se agregan aquí.
+&#x20;         \</p>
+&#x20;       \</div>
+
+&#x20;       \<div class="galleryGrid" id="portfolioGrid">
+&#x20;         \<!-- Para que no dependa de más imágenes, usamos la colección como placeholder visual -->
+&#x20;         \<div class="gItem" tabindex="0" role="button" aria-label="Abrir proyecto Colección" data-modal-image="images/coleccion.jpg" data-modal-title="Colección JR8 / James Rowe">
+&#x20;           \<div class="gBg" style="background-image:url('images/coleccion.jpg')">\</div>
+&#x20;           \<div class="cap">
+&#x20;             \<div class="t">DISEÑO & IDENTIDAD\</div>
+&#x20;             \<div class="s">Colección 01 - 02\</div>
+&#x20;           \</div>
+&#x20;         \</div>
+
+&#x20;         \<div class="gItem" tabindex="0" role="button" aria-label="Abrir proyecto Web" data-modal-image="images/promo.jpg" data-modal-title="Web Corporativa (concepto)">
+&#x20;           \<div class="gBg" style="background-image:url('images/promo.jpg')">\</div>
+&#x20;           \<div class="cap">
+&#x20;             \<div class="t">WEB & CONVERSIÓN\</div>
+&#x20;             \<div class="s">Layout premium (JR8)\</div>
+&#x20;           \</div>
+&#x20;         \</div>
+
+&#x20;         \<div class="gItem" tabindex="0" role="button" aria-label="Abrir proyecto Marca" data-modal-image="images/hero.jpg" data-modal-title="Marca JR8 (estilo editorial)">
+&#x20;           \<div class="gBg" style="background-image:url('images/hero.jpg')">\</div>
+&#x20;           \<div class="cap">
+&#x20;             \<div class="t">BRANDING\</div>
+&#x20;             \<div class="s">Identidad premium\</div>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</div>
+&#x20;     \</div>
+&#x20;   \</section>
+
+&#x20;   \<!-- E. MARCAS Y PROYECTOS -->
+&#x20;   \<section id="marcas" class="section">
+&#x20;     \<div class="container">
+&#x20;       \<div class="sectionHead">
+&#x20;         \<h2 class="sectionTitle">Marcas y proyectos\</h2>
+&#x20;         \<p class="sectionLead">
+&#x20;           Líneas de negocio dentro del sistema visual JR8 / James Rowe.
+&#x20;         \</p>
+&#x20;       \</div>
+
+&#x20;       \<div class="split">
+&#x20;         \<div class="panel imgPanel" style="background-image:url('images/coleccion.jpg')">
+&#x20;           \<div class="panelPad">
+&#x20;             \<div class="kicker">COLECCIÓN\</div>
+&#x20;             \<h3 class="sectionTitle" style="font-size:22px; margin:10px 0 0;">Colección 01 - 02\</h3>
+&#x20;             \<p class="sectionLead" style="margin-top:10px; font-size:15px;">
+&#x20;               Beige/negro con detalles metálicos y tipografía editorial para una presencia exclusiva.
+&#x20;             \</p>
+&#x20;             \<div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+&#x20;               \<a class="btn btnPrimary" href="#ropa">Ir a Ropa\</a>
+&#x20;               \<a class="btn" href="#proyectos">Ver portfolio\</a>
+&#x20;             \</div>
+&#x20;           \</div>
+&#x20;         \</div>
+
+&#x20;         \<div class="panel">
+&#x20;           \<div class="panelPad">
+&#x20;             \<div class="kicker">SISTEMA VISUAL\</div>
+&#x20;             \<h3 class="sectionTitle" style="font-size:22px; margin:10px 0 0;">JR8\</h3>
+&#x20;             \<p class="sectionLead" style="margin-top:10px; font-size:15px;">
+&#x20;               Negro carbón, plata/blanco metálico y acentos beige: una base coherente para web y ropa.
+&#x20;             \</p>
+&#x20;             \<hr class="sep">
+&#x20;             \<ul class="listBul">
+&#x20;               \<li>Paleta estable para mantener exclusividad.\</li>
+&#x20;               \<li>Tipografía editorial y jerarquía clara.\</li>
+&#x20;               \<li>Composición premium (sin sensación de plantilla).\</li>
+&#x20;             \</ul>
+&#x20;             \<p class="notice" style="margin-top:12px;">
+&#x20;               Si tienes más sub-marcas, se integran con su propia identidad dentro del sistema.
+&#x20;             \</p>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</div>
+&#x20;     \</div>
+&#x20;   \</section>
+
+&#x20;   \<!-- F. TIENDA / ROPA -->
+&#x20;   \<section id="ropa" class="section">
+&#x20;     \<div class="container">
+&#x20;       \<div class="sectionHead">
+&#x20;         \<h2 class="sectionTitle">Ropa\</h2>
+&#x20;         \<p class="sectionLead">
+&#x20;           Checkout seguro (Stripe). Precio fijo: \<strong>25,00 €\</strong> por camiseta.
+&#x20;         \</p>
+&#x20;       \</div>
+
+&#x20;       \<div class="productsGrid" id="shopGrid">
+&#x20;         \<div class="productCard">
+&#x20;           \<div class="productImg" style="background-image:url('images/product-clasica.jpg')">\</div>
+&#x20;           \<div class="productPad">
+&#x20;             \<div class="productTitle">Nº 01 — CLÁSICA\</div>
+&#x20;             \<div class="metaRow">
+&#x20;               \<div class="price">25,00 €\</div>
+&#x20;               \<div style="color:rgba(233,233,242,.6); font-family:var(--sans); font-size:13px;">Pago seguro\</div>
+&#x20;             \</div>
+
+&#x20;             \<button class="btn btnGold" style="width:100%;" onclick="buy('clasica')">
+&#x20;               Comprar ahora
+&#x20;             \</button>
+&#x20;             \<p class="notice">
+&#x20;               Este botón está listo para conectarse a Stripe Checkout.
+&#x20;             \</p>
+&#x20;           \</div>
+&#x20;         \</div>
+
+&#x20;         \<div class="productCard">
+&#x20;           \<div class="productImg" style="background-image:url('images/product-coche.jpg')">\</div>
+&#x20;           \<div class="productPad">
+&#x20;             \<div class="productTitle">Nº 02 — COCHE\</div>
+&#x20;             \<div class="metaRow">
+&#x20;               \<div class="price">25,00 €\</div>
+&#x20;               \<div style="color:rgba(233,233,242,.6); font-family:var(--sans); font-size:13px;">Pago seguro\</div>
+&#x20;             \</div>
+
+&#x20;             \<button class="btn btnGold" style="width:100%;" onclick="buy('coche')">
+&#x20;               Comprar ahora
+&#x20;             \</button>
+&#x20;             \<p class="notice">
+&#x20;               Con Stripe activado y tus Price IDs en backend, funcionará real.
+&#x20;             \</p>
+&#x20;           \</div>
+&#x20;         \</div>
+
+&#x20;         \<div class="productCard">
+&#x20;           \<div class="productImg" style="background-image:url('images/coleccion.jpg')">\</div>
+&#x20;           \<div class="productPad">
+&#x20;             \<div class="productTitle">COLECCIÓN — EDICIÓN\</div>
+&#x20;             \<div class="metaRow">
+&#x20;               \<div class="price">25,00 €\</div>
+&#x20;               \<div style="color:rgba(233,233,242,.6); font-family:var(--sans); font-size:13px;">Checkout\</div>
+&#x20;             \</div>
+
+&#x20;             \<button class="btn btnPrimary" style="width:100%;" onclick="buy('coleccion')">
+&#x20;               Comprar ahora
+&#x20;             \</button>
+&#x20;             \<p class="notice">
+&#x20;               Si quieres que sea solo catálogo, lo desactivamos y dejamos info.
+&#x20;             \</p>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</div>
+
+&#x20;       \<div class="panel" style="margin-top:16px;">
+&#x20;         \<div class="panelPad">
+&#x20;           \<div class="kicker">NOTA DE PAGO\</div>
+&#x20;           \<p class="sectionLead" style="margin-top:10px; font-size:15px;">
+&#x20;             Para pagos reales necesitas Stripe en backend (crear Session y redirigir). Este HTML ya trae el front listo y solo faltaría configurar tu servidor/función.
+&#x20;           \</p>
+&#x20;         \</div>
+&#x20;       \</div>
+&#x20;     \</div>
+&#x20;   \</section>
+
+&#x20;   \<!-- CONTACTO -->
+&#x20;   \<section id="contacto" class="section">
+&#x20;     \<div class="container">
+&#x20;       \<div class="sectionHead">
+&#x20;         \<h2 class="sectionTitle">Contacto\</h2>
+&#x20;         \<p class="sectionLead">
+&#x20;           Formulario funcional + canales directos.
+&#x20;         \</p>
+&#x20;       \</div>
+
+&#x20;       \<div class="split">
+&#x20;         \<div class="panel">
+&#x20;           \<div class="panelPad">
+&#x20;             \<div class="kicker">ESCRÍBENOS\</div>
+
+&#x20;             \<form id="contactForm" style="margin-top:14px;">
+&#x20;               \<div class="formGrid">
+&#x20;                 \<div class="field">
+&#x20;                   \<div class="label">Nombre\</div>
+&#x20;                   \<input class="input" name="name" required placeholder="Tu nombre" />
+&#x20;                 \</div>
+
+&#x20;                 \<div class="field">
+&#x20;                   \<div class="label">Email\</div>
+&#x20;                   \<input class="input" name="email" type="email" required placeholder="tu@email.com" />
+&#x20;                 \</div>
+
+&#x20;                 \<div class="field">
+&#x20;                   \<div class="label">Teléfono (opcional)\</div>
+&#x20;                   \<input class="input" name="phone" placeholder="(opcional)" />
+&#x20;                 \</div>
+
+&#x20;                 \<div class="field" style="grid-column:1 / -1;">
+&#x20;                   \<div class="label">Mensaje\</div>
+&#x20;                   \<textarea class="textarea" name="message" required placeholder="Cuéntanos tu proyecto...">\</textarea>
+&#x20;                 \</div>
+&#x20;               \</div>
+
+&#x20;               \<div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+&#x20;                 \<button class="btn btnPrimary" type="submit">Enviar\</button>
+&#x20;                 \<a class="btn btnGold" href="mailto:Jamesrowe.jr8@gmail.com">Email\</a>
+&#x20;                 \<a class="btn" href="[https://instagram.com/jamesrowe.jr8](https://instagram.com/jamesrowe.jr8)" target="\_blank" rel="noreferrer">Instagram\</a>
+&#x20;               \</div>
+
+&#x20;               \<p id="contactStatus" class="notice" style="display:none; margin-top:12px;">\</p>
+&#x20;             \</form>
+&#x20;           \</div>
+&#x20;         \</div>
+
+&#x20;         \<div class="panel imgPanel" style="background-image:url('images/hero.jpg')">
+&#x20;           \<div class="panelPad">
+&#x20;             \<div class="kicker">DATOS\</div>
+&#x20;             \<h3 class="sectionTitle" style="font-size:22px; margin:10px 0 0;">Respuesta rápida\</h3>
+&#x20;             \<p class="sectionLead" style="margin-top:10px; font-size:15px;">
+&#x20;               Tel: \<span style="color:rgba(215,199,164,.95); font-family:var(--sans);">644 085 932\</span>\<br/>
+&#x20;               IG: \<span style="color:rgba(215,199,164,.95); font-family:var(--sans);">@jamesrowe.jr8\</span>\<br/>
+&#x20;               Email: \<span style="color:rgba(215,199,164,.95); font-family:var(--sans);">Jamesrowe.jr8@gmail.com\</span>
+&#x20;             \</p>
+
+&#x20;             \<hr class="sep">
+&#x20;             \<ul class="listBul">
+&#x20;               \<li>Webs corporativas\</li>
+&#x20;               \<li>Redes sociales\</li>
+&#x20;               \<li>Marca de ropa\</li>
+&#x20;             \</ul>
+
+&#x20;             \<div style="margin-top:16px;">
+&#x20;               \<a class="btn btnPrimary" href="#servicios">Ver servicios\</a>
+&#x20;             \</div>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</div>
+
+&#x20;     \</div>
+&#x20;   \</section>
+
+&#x20;   \<footer class="footer">
+&#x20;     \<div class="container footerGrid">
+&#x20;       \<div>
+&#x20;         \<div style="display:flex; align-items:center; gap:12px;">
+&#x20;           \<div class="brandMark" aria-hidden="true" style="width:44px;height:44px;">\<span>JR8\</span>\</div>
+&#x20;           \<div>
+&#x20;             \<div class="t1" style="font-family:var(--sans); letter-spacing:.18em; font-size:12px; color:rgba(233,233,242,.8); text-transform:uppercase;">
+&#x20;               JAMES ROWE
+&#x20;             \</div>
+&#x20;             \<div class="t2" style="font-family:var(--sans); letter-spacing:.14em; font-size:14px;">
+&#x20;               EST. 2026
+&#x20;             \</div>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;         \<p class="footText">
+&#x20;           Web corporativa premium + servicios creativos. Identidad, tecnología y conversión.
+&#x20;         \</p>
+&#x20;         \<p class="footText" style="margin-top:6px;">
+&#x20;           Tel: \<span style="color:rgba(215,199,164,.95); font-family:var(--sans);">644 085 932\</span>
+&#x20;           · IG: \<span style="color:rgba(215,199,164,.95); font-family:var(--sans);">@jamesrowe.jr8\</span>
+&#x20;         \</p>
+&#x20;       \</div>
+
+&#x20;       \<div class="footLinks">
+&#x20;         \<a href="#servicios">Ver servicios\</a>
+&#x20;         \<a href="#proyectos">Ver proyectos\</a>
+&#x20;         \<a href="#ropa">Tienda Ropa\</a>
+&#x20;         \<a href="#contacto">Contacto\</a>
+&#x20;       \</div>
+&#x20;     \</div>
+&#x20;   \</footer>
+&#x20; \</main>
+
+&#x20; \<!-- Modal portfolio -->
+&#x20; \<div id="imgModal" class="modalBackdrop" style="display:none;" aria-hidden="true">
+&#x20;   \<div class="modal" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+&#x20;     \<div class="modalTop">
+&#x20;       \<div id="modalTitle" style="font-family:var(--sans); letter-spacing:.12em; font-size:13px; color:rgba(233,233,242,.9); text-transform:uppercase;">\</div>
+&#x20;       \<button class="x" id="modalClose" type="button">Cerrar\</button>
+&#x20;     \</div>
+&#x20;     \<div class="modalBody">
+&#x20;       \<div class="modalImg">
+&#x20;         \<img id="modalImg" alt="Imagen ampliada" style="width:100%; height:auto;" />
+&#x20;       \</div>
+&#x20;     \</div>
+&#x20;   \</div>
+&#x20; \</div>
+
+&#x20; \<script>
+&#x20;   // --- Portfolio modal ---
+&#x20;   const modalBackdrop = document.getElementById('imgModal');
+&#x20;   const modalImg = document.getElementById('modalImg');
+&#x20;   const modalTitle = document.getElementById('modalTitle');
+&#x20;   const modalClose = document.getElementById('modalClose');
+
+&#x20;   function openModal(image, title){
+&#x20;     modalImg.src = image;
+&#x20;     modalTitle.textContent = title || '';
+&#x20;     modalBackdrop.style.display = 'flex';
+&#x20;     modalBackdrop.setAttribute('aria-hidden', 'false');
+&#x20;     document.body.style.overflow = 'hidden';
+&#x20;   }
+&#x20;   function closeModal(){
+&#x20;     modalBackdrop.style.display = 'none';
+&#x20;     modalBackdrop.setAttribute('aria-hidden', 'true');
+&#x20;     document.body.style.overflow = '';
+&#x20;   }
+
+&#x20;   modalClose.addEventListener('click', closeModal);
+&#x20;   modalBackdrop.addEventListener('click', (e) => {
+&#x20;     if(e.target === modalBackdrop) closeModal();
+&#x20;   });
+
+&#x20;   document.querySelectorAll('[data-modal-image]').forEach(el => {
+&#x20;     el.addEventListener('click', () => {
+&#x20;       openModal(el.getAttribute('data-modal-image'), el.getAttribute('data-modal-title'));
+&#x20;     });
+&#x20;     el.addEventListener('keydown', (e) => {
+&#x20;       if(e.key === 'Enter' || e.key === ' ') {
+&#x20;         e.preventDefault();
+&#x20;         openModal(el.getAttribute('data-modal-image'), el.getAttribute('data-modal-title'));
+&#x20;       }
+&#x20;     });
+&#x20;   });
+
+&#x20;   // --- Contact form (funcional como demo local; envía a /api/send-contact si existe) ---
+&#x20;   const form = document.getElementById('contactForm');
+&#x20;   const status = document.getElementById('contactStatus');
+
+&#x20;   form.addEventListener('submit', async (e) => {
+&#x20;     e.preventDefault();
+
+&#x20;     status.style.display = 'block';
+&#x20;     status.textContent = 'Enviando...';
+
+&#x20;     const data = Object.fromEntries(new FormData(form));
+
+&#x20;     try{
+&#x20;       // Si tienes backend, crea endpoint POST /api/send-contact
+&#x20;       // Si NO, igualmente muestra éxito local para que veas el flujo.
+&#x20;       const res = await fetch('/api/send-contact', {
+&#x20;         method: 'POST',
+&#x20;         headers: {'Content-Type':'application/json'},
+&#x20;         body: JSON.stringify(data)
+&#x20;       });
+
+&#x20;       if(!res.ok){
+&#x20;         throw new Error('Backend no configurado');
+&#x20;       }
+
+&#x20;       status.textContent = '¡Mensaje enviado! Te responderemos pronto.';
+&#x20;       form.reset();
+&#x20;     }catch(err){
+&#x20;       // fallback local (para que sea “funcional” aunque falte backend)
+&#x20;       status.textContent = 'Mensaje guardado en modo demo (falta backend /api/send-contact para envío real).';
+&#x20;     }
+&#x20;   });
+
+&#x20;   // --- Shop / Stripe Checkout ---
+&#x20;   // Este front llama a /api/stripe-checkout (backend) para crear sesión Stripe.
+&#x20;   // Como pediste “crear ya”, se deja preparado pero con TODO real.
+&#x20;   async function buy(productId){
+&#x20;     const btnText = (msg) => { /\* no-op placeholder \*/ };
+
+&#x20;     // Ejemplo: enviamos el id para que backend mapee a Price ID.
+&#x20;     try{
+&#x20;       // Pendiente: debes implementar tu endpoint serverless /api/stripe-checkout en tu hosting
+&#x20;       // y devolver { sessionId } para que redirija Stripe.
+&#x20;       const res = await fetch('/api/stripe-checkout', {
+&#x20;         method:'POST',
+&#x20;         headers:{'Content-Type':'application/json'},
+&#x20;         body: JSON.stringify({ productId })
+&#x20;       });
+
+&#x20;       if(!res.ok){
+&#x20;         throw new Error('No session (backend pendiente)');
+&#x20;       }
+
+&#x20;       const data = await res.json();
+
+&#x20;       // Si tu frontend carga Stripe.js en prod, redirige. En este single-file no metemos keys.
+&#x20;       // Puedes integrar Stripe.js así cuando tengas backend y publishable key:
+&#x20;       // const stripe = await loadStripe(PUBLISHABLE_KEY);
+&#x20;       // await stripe.redirectToCheckout({ sessionId: data.sessionId });
+&#x20;       alert('Backend configurado: redirigir a Stripe con sessionId=' + data.sessionId + ' (pendiente de Stripe.js en este prototipo).');
+
+&#x20;     }catch(e){
+&#x20;       alert('Pago en demo. Para pagos reales: configura /api/stripe-checkout (Stripe) y Stripe.js en el front.');
+&#x20;     }
+&#x20;   }
+&#x20; \</script>
+\</body>
+\</html>
