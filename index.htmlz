@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>James Rowe — JR8</title>
+
+  <meta name="description" content="Web corporativa premium: diseño a medida, webs, redes y marca de ropa. JR8 / James Rowe. Est. 2026." />
+  <meta property="og:title" content="James Rowe — JR8" />
+  <meta property="og:description" content="Web corporativa premium: tecnología, creatividad y exclusividad." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg0:#07070b;
+      --bg1:#0b0b14;
+      --card:rgba(255,255,255,.03);
+      --card2:rgba(0,0,0,.18);
+      --line:rgba(233,233,242,.14);
+      --text:#e9e9f2;
+      --muted:rgba(233,233,242,.72);
+      --gold:#d7c7a4;
+      --beige:#d8cbb3;
+      --silver:#e7eaef;
+      --radius:18px;
+      --radius2:26px;
+      --shadow:0 24px 90px rgba(0,0,0,.55);
+      --max:1180px;
+
+      --serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:var(--serif);
+      color:var(--text);
+      overflow-x:hidden;
+      background:
+        radial-gradient(1200px 600px at 30% -10%, rgba(255,255,255,.05), transparent 55%),
+        radial-gradient(1000px 500px at 90% 0%, rgba(215,199,164,.08), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+    }
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+
+    .container{
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    /* NAV */
+    .nav{
+      position:fixed;
+      inset:0 0 auto 0;
+      height:84px;
+      z-index:60;
+      background: rgba(8,8,14,.55);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid rgba(233,233,242,.08);
+    }
+    .navInner{
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brandRow{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:240px;
+    }
+    .brandMark{
+      width:44px;height:44px;
+      border-radius:14px;
+      border:1px solid rgba(233,233,242,.16);
+      background: rgba(0,0,0,.2);
+      display:grid;
+      place-items:center;
+      box-shadow:0 10px 25px rgba(0,0,0,.25);
+    }
+    .brandMark span{
+      font-family:var(--sans);
+      font-weight:900;
+      letter-spacing:.08em;
+    }
+    .brandText{ line-height:1.05; }
+    .brandText .t1{
+      font-family:var(--sans);
+      font-size:12px;
+      letter-spacing:.26em;
+      color:rgba(233,233,242,.85);
+      text-transform:uppercase;
+    }
+    .brandText .t2{
+      font-family:var(--sans);
+      font-size:14px;
+      letter-spacing:.2em;
+      color:rgba(233,233,242,.92);
+      text-transform:uppercase;
+      margin-top:2px;
+    }
+
+    .navLinks{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .navLinks a{
+      font-family:var(--sans);
+      font-size:13px;
+      letter-spacing:.08em;
+      color:rgba(233,233,242,.78);
+      padding:10px 12px;
+      border-radius:999px;
+      transition:.25s ease;
+      border:1px solid transparent;
+      white-space:nowrap;
+    }
+    .navLinks a:hover{
+      background:rgba(233,233,242,.08);
+      color:rgba(233,233,242,.98);
+      border-color:rgba(233,233,242,.12);
+      transform:translateY(-1px);
+    }
+
+    .navCtas{ display:flex; gap:10px; align-items:center; }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:999px;
+      border:1px solid rgba(233,233,242,.18);
+      background:rgba(0,0,0,.08);
+      color:rgba(233,233,242,.92);
+      font-family:var(--sans);
+      font-size:13px;
+      letter-spacing:.06em;
+      cursor:pointer;
+      transition:transform .15s ease, background .25s ease, border-color .25s ease;
+      user-select:none;
+    }
+    .btn:hover{
+      transform:translateY(-1px);
+      background:rgba(233,233,242,.08);
+      border-color:rgba(233,233,242,.3);
+    }
+    .btnPrimary{
+      background:linear-gradient(135deg, rgba(215,199,164,.16), rgba(233,233,242,.08));
+      border-color:rgba(215,199,164,.35);
+    }
+    .btnGold{
+      border-color:rgba(215,199,164,.55);
+      background:rgba(215,199,164,.1);
+    }
+
+    main{ padding-top:84px; }
+
+    /* HERO */
+    .hero{ padding:42px 0 18px; }
+    .heroGrid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .heroLeft{
+      position:relative;
+      border-radius:var(--radius2);
+      overflow:hidden;
+      border:1px solid rgba(233,233,242,.1);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01));
+      box-shadow:var(--shadow);
+      min-height:540px;
+    }
+    .heroBg{
+      position:absolute; inset:0;
+      background-size:cover;
+      background-position:center;
+      filter:contrast(1.05) saturate(1.05);
+      transform:scale(1.03);
+      opacity:.92;
+    }
+    .heroOverlay{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(700px 420px at 20% 10%, rgba(255,255,255,.08), transparent 55%),
+        linear-gradient(90deg, rgba(0,0,0,.6), rgba(0,0,0,.12));
+    }
+    .heroContent{
+      position:relative;
+      padding:34px;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      gap:14px;
+    }
+    .kicker{
+      font-family:var(--sans);
+      font-size:12px;
+      letter-spacing:.26em;
+      text-transform:uppercase;
+      color:rgba(233,233,242,.8);
+    }
+    .heroTitle{
+      margin:0;
+      font-size:56px;
+      letter-spacing:.04em;
+      line-height:1.02;
+      font-family:var(--serif);
+    }
+    .heroSub{
+      margin:0;
+      max-width:560px;
+      color:rgba(233,233,242,.78);
+      font-family:var(--sans);
+      font-size:18px;
+      line-height:1.55;
+    }
+    .heroCtas{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .badges{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+    .badge{
+      border:1px solid rgba(233,233,242,.16);
+      background:rgba(0,0,0,.15);
+      border-radius:999px;
+      padding:10px 12px;
+      font-family:var(--sans);
+      font-size:12px;
+      color:rgba(233,233,242,.83);
+      letter-spacing:.06em;
+      white-space:nowrap;
+    }
+
+    .heroRight{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .card{
+      border-radius:var(--radius2);
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(233,233,242,.1);
+      box-shadow:0 20px 60px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .cardPad{ padding:18px; }
+
+    .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .tiny{
+      padding:14px;
+      border-radius:18px;
+      border:1px solid rgba(233,233,242,.12);
+      background:rgba(0,0,0,.12);
+      min-height:120px;
+    }
+    .tiny .h{
+      font-family:var(--sans);
+      letter-spacing:.12em;
+      font-size:12px;
+      color:rgba(233,233,242,.9);
+      text-transform:uppercase;
+    }
+    .tiny .p{
+      margin-top:8px;
+      font-family:var(--sans);
+      font-size:13px;
+      color:rgba(233,233,242,.72);
+      line-height:1.5;
+    }
+
+    .section{ padding:26px 0; }
+    .sectionHead{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:14px;
+    }
+    .sectionTitle{
+      margin:0;
+      font-size:28px;
+      letter-spacing:.04em;
+    }
+    .sectionLead{
+      margin:0;
+      max-width:610px;
+      color:rgba(233,233,242,.74);
+      font-family:var(--sans);
+      line-height:1.55;
+      font-size:15px;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    .panel{
+      border-radius:var(--radius2);
+      border:1px solid rgba(233,233,242,.1);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      overflow:hidden;
+    }
+    .imgPanel{
+      min-height:360px;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+    .imgPanel::after{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.1));
+    }
+    .panelPad{ padding:22px; position:relative; z-index:2; }
+
+    .sep{
+      border:0;height:1px;
+      background:rgba(233,233,242,.12);
+      margin:16px 0;
+    }
+    .listBul{
+      margin:0;
+      padding-left:18px;
+      color:rgba(233,233,242,.78);
+      font-family:var(--sans);
+      line-height:1.65;
+      font-size:14px;
+    }
+
+    /* SERVICES cards */
+    .cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .cardService{
+      border-radius:var(--radius2);
+      border:1px solid rgba(233,233,242,.1);
+      background:rgba(0,0,0,.16);
+      overflow:hidden;
+      transition:transform .2s ease, border-color .2s ease;
+    }
+    .cardService:hover{
+      transform:translateY(-3px);
+      border-color:rgba(215,199,164,.4);
+    }
+    .topImg{
+      height:190px;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+    .topImg::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(400px 220px at 20% 10%, rgba(255,255,255,.1), transparent 55%),
+        linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.6));
+    }
+    .serviceBody{ padding:18px; }
+    .name{
+      font-family:var(--sans);
+      font-size:15px;
+      letter-spacing:.14em;
+      color:rgba(233,233,242,.92);
+      text-transform:uppercase;
+    }
+    .desc{
+      margin-top:10px;
+      font-family:var(--sans);
+      font-size:14px;
+      line-height:1.6;
+      color:rgba(233,233,242,.74);
+    }
+    .ctaRow{ margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+    /* Portfolio gallery */
+    .galleryGrid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:12px;
+    }
+    .gItem{
+      grid-column:span 4;
+      border-radius:var(--radius2);
+      border:1px solid rgba(233,233,242,.1);
+      background:rgba(0,0,0,.18);
+      overflow:hidden;
+      min-height:255px;
+      position:relative;
+      cursor:pointer;
+    }
+    .gBg{
+      position:absolute; inset:0;
+      background-size:cover;
+      background-position:center;
+      transform:scale(1.02);
+      opacity:.95;
+      filter:contrast(1.03);
+    }
+    .gItem::after{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.75));
+    }
+    .cap{
+      position:absolute; left:16px; right:16px; bottom:14px;
+      z-index:2;
+    }
+    .cap .t{
+      font-family:var(--sans);
+      letter-spacing:.12em;
+      font-size:12px;
+      color:rgba(233,233,242,.88);
+      text-transform:uppercase;
+    }
+    .cap .s{
+      margin-top:6px;
+      font-family:var(--sans);
+      font-size:14px;
+      color:rgba(233,233,242,.74);
+      line-height:1.4;
+    }
+
+    /* Shop */
+    .productsGrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .productCard{
+      border-radius:var(--radius2);
+      border:1px solid rgba(233,233,242,.1);
+      background:rgba(0,0,0,.16);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height:460px;
+    }
+    .productImg{
+      height:230px;
+      background-size:cover;
+      background-position:center;
+    }
+    .productPad{ padding:18px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .productTitle{
+      font-family:var(--sans);
+      letter-spacing:.12em;
+      font-size:13px;
+      color:rgba(233,233,242,.9);
+      text-transform:uppercase;
+    }
+    .metaRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-top:4px;
+      font-family:var(--sans);
+      color:rgba(233,233,242,.74);
+    }
+    .price{
+      color:rgba(215,199,164,.95);
+      font-weight:800;
+      letter-spacing:.02em;
+      font-size:18px;
+    }
+    .notice{
+      margin:0;
+      color:rgba(233,233,242,.74);
+      font-family:var(--sans);
+      font-size:13px;
+      line-height:1.6;
+      margin-top:10px;
+    }
+
+    /* Modal */
+    .modalBackdrop{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.6);
+      backdrop-filter:blur(10px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:90;
+    }
+    .modal{
+      width:min(980px,100%);
+      border-radius:26px;
+      border:1px solid rgba(233,233,242,.14);
+      background:rgba(10,10,16,.92);
+      overflow:hidden;
+      box-shadow:0 40px 130px rgba(0,0,0,.7);
+    }
+    .modalTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 16px;
+      border-bottom:1px solid rgba(233,233,242,.12);
+    }
+    .modalTop .x{
+      border:1px solid rgba(233,233,242,.18);
+      background:rgba(0,0,0,.2);
+      color:rgba(233,233,242,.9);
+      border-radius:999px;
+      padding:10px 12px;
+      cursor:pointer;
+      font-family:var(--sans);
+    }
+    .modalBody{ padding:14px; }
+    .modalImg{
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid rgba(233,233,242,.1);
+      background:#000;
+    }
+
+    /* Contact */
+    .formGrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .field{ display:flex; flex-direction:column; gap:8px; }
+    .label{
+      font-family:var(--sans);
+      font-size:13px;
+      color:rgba(233,233,242,.8);
+      letter-spacing:.06em;
+    }
+    .input, .textarea{
+      width:100%;
+      border-radius:16px;
+      border:1px solid rgba(233,233,242,.16);
+      background:rgba(0,0,0,.2);
+      color:rgba(233,233,242,.95);
+      padding:12px;
+      outline:none;
+      font-family:var(--sans);
+    }
+    .textarea{ min-height:120px; resize:vertical; grid-column:1 / -1; }
+    .footer{
+      padding:36px 0 44px;
+      border-top:1px solid rgba(233,233,242,.08);
+      margin-top:28px;
+    }
+    .footerGrid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:16px;
+      align-items:start;
+    }
+    .footText{
+      color:rgba(233,233,242,.7);
+      font-family:var(--sans);
+      line-height:1.7;
+      font-size:14px;
+      margin:8px 0 0;
+    }
+    .footLinks{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:flex-end;
+    }
+    .footLinks a{
+      font-family:var(--sans);
+      letter-spacing:.06em;
+      font-size:13px;
+      color:rgba(233,233,242,.75);
+      border:1px solid rgba(233,233,242,.12);
+      background:rgba(0,0,0,.12);
+      padding:10px 14px;
+      border-radius:999px;
+      transition:.2s ease;
+    }
+    .footLinks a:hover{ transform:translateY(-1px); border-color:rgba(215,199,164,.4); }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .heroGrid{ grid-template-columns:1fr; }
+      .cards3{ grid-template-columns:1fr; }
+      .split{ grid-template-columns:1fr; }
+      .galleryGrid{ gap:10px; }
+      .gItem{ grid-column:span 12; min-height:220px; }
+      .productsGrid{ grid-template-columns:1fr; }
+      .navLinks{ display:none; }
+      .brandRow{ min-width:unset; }
+      .footerGrid{ grid-template-columns:1fr; }
+      .footLinks{ align-items:flex-start; }
+      .formGrid{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav" role="navigation" aria-label="Menú superior">
+    <div class="container navInner">
+      <div class="brandRow">
+        <div class="brandMark" aria-hidden="true"><span>JR8</span></div>
+        <div class="brandText">
+          <div class="t1">JAMES</div>
+          <div class="t2">ROWE</div>
+        </div>
+      </div>
+
+      <nav class="navLinks" aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#marcas">Marcas</a>
+        <a href="#ropa">Ropa</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="navCtas">
+        <a class="btn btnPrimary" href="#ropa">Comprar</a>
+        <a class="btn btnGold" href="#contacto">Contratar</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- A. INICIO -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="heroGrid">
+          <div class="heroLeft">
+            <!-- Sustituye images/hero.jpg con tu imagen “JR8” premium -->
+            <div class="heroBg" style="background-image:url('images/hero.jpg')"></div>
+            <div class="heroOverlay"></div>
+
+            <div class="heroContent">
+              <div class="kicker">JR8 · JAMES ROWE · EST. 2026</div>
+              <h1 class="heroTitle">JR8</h1>
+              <p class="heroSub">
+                Web corporativa premium y servicios creativos. Identidad, tecnología y una experiencia pensada para que te elijan.
+              </p>
+
+              <div class="heroCtas">
+                <a class="btn btnGold" href="#contacto">Contactar</a>
+                <a class="btn btnPrimary" href="#servicios">Conocer servicios</a>
+                <a class="btn" href="#proyectos">Ver portfolio</a>
+              </div>
+
+              <div class="badges" aria-label="Características">
+                <div class="badge">Diseño a medida</div>
+                <div class="badge">Adaptado a móviles</div>
+                <div class="badge">Confianza & exclusividad</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="heroRight">
+            <div class="card cardPad">
+              <div class="kicker" style="margin-bottom:10px;">Servicios</div>
+              <div class="grid2">
+                <div class="tiny">
+                  <div class="h">PÁGINAS WEB</div>
+                  <div class="p">Diseño a medida, performance y experiencia para conversión.</div>
+                  <div style="margin-top:12px;">
+                    <a class="btn" style="padding:10px 12px;" href="#contacto">Empezar</a>
+                  </div>
+                </div>
+
+                <div class="tiny">
+                  <div class="h">REDES SOCIALES</div>
+                  <div class="p">Contenido y estrategia con coherencia visual y objetivos.</div>
+                  <div style="margin-top:12px;">
+                    <a class="btn" style="padding:10px 12px;" href="#contacto">Empezar</a>
+                  </div>
+                </div>
+
+                <div class="tiny">
+                  <div class="h">MARCA DE ROPA</div>
+                  <div class="p">Estilo y calidad para convertir ideas en una línea con identidad.</div>
+                  <div style="margin-top:12px;">
+                    <a class="btn btnGold" style="padding:10px 12px;" href="#ropa">Ver</a>
+                  </div>
+                </div>
+
+                <div class="tiny">
+                  <div class="h">ESTAMOS EMPEZANDO</div>
+                  <div class="p">Un enfoque fresco, exclusivo y listo para crecer contigo.</div>
+                  <div style="margin-top:12px;">
+                    <a class="btn btnPrimary" style="padding:10px 12px;" href="#sobre">Más</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card cardPad">
+              <div class="kicker" style="margin-bottom:10px;">Acceso rápido</div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <a class="btn btnPrimary" href="#proyectos">Proyectos</a>
+                <a class="btn" href="#marcas">Marcas</a>
+                <a class="btn btnGold" href="#contacto">Email / IG</a>
+              </div>
+              <p class="notice" style="margin-top:12px;">
+                Respuesta rápida. Estética premium. Ejecución real.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. SOBRE NOSOTROS -->
+    <section id="sobre" class="section">
+      <div class="container">
+        <div class="sectionHead">
+          <h2 class="sectionTitle">Sobre nosotros</h2>
+          <p class="sectionLead">
+            Creamos una identidad digital coherente: diseño premium, tecnología y experiencia de usuario enfocada en convertir.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="panel">
+            <div class="panelPad">
+              <div class="kicker">FILOSOFÍA</div>
+              <h3 class="sectionTitle" style="font-size:22px; margin:10px 0 0;">Innovación con carácter</h3>
+              <p class="sectionLead" style="margin-top:10px; font-size:15px;">
+                Nuestro objetivo es que tu marca se sienta exclusiva desde el primer segundo: estética, velocidad y mensaje claro.
+              </p>
+              <hr class="sep">
+              <ul class="listBul">
+                <li>Diseño moderno y minimalista (pero con identidad propia).</li>
+                <li>Animaciones suaves y transiciones elegantes.</li>
+                <li>Mobile-first: pensado para pantallas reales.</li>
+                <li>SEO básico y estructura preparada para ampliaciones.</li>
+              </ul>
+              <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
+                <a class="btn btnPrimary" href="#servicios">Ver servicios</a>
+                <a class="btn btnGold" href="#ropa">Ir a Ropa</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel imgPanel" style="background-image:url('images/promo.jpg')">
+            <div class="panelPad">
+              <div class="kicker">IDENTIDAD</div>
+              <h3 class="sectionTitle" style="font-size:22px; margin:10px 0 0;">JR8 / JAMES ROWE</h3>
+              <p class="sectionLead" style="margin-top:10px; font-size:15px;">
+                Negro carbón, plata metálica y acentos beige. Sensación premium, brillo controlado y composición editorial.
+              </p>
+              <div class="badges" style="margin-top:16px;">
+                <div class="badge">Tecnología</div>
+                <div class="badge">Creatividad</div>
+                <div class="badge">Confianza</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. SERVICIOS -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="sectionHead">
+          <h2 class="sectionTitle">Servicios</h2>
+          <p class="sectionLead">
+            Tres líneas claras: webs, redes y marca de ropa. Cada una con enfoque en conversión.
+          </p>
+        </div>
+
+        <div class="cards3">
+          <article class="cardService">
+            <div class="topImg" style="background-image:url('images/service.jpg')"></div>
+            <div class="serviceBody">
+              <div class="name">PÁGINAS WEB</div>
+              <div class="desc">
+                Web corporativa con estética premium, estructura cuidada, responsive real y base SEO para que tu negocio se vea y convierta.
+              </div>
+              <hr class="sep">
+              <ul class="listBul">
+                <li>Diseño a medida</li>
+                <li>Optimización y SEO básico</li>
+                <li>Adaptación a móviles</li>
+              </ul>
+              <div class="ctaRow">
+                <a class="btn btnPrimary" href="#contacto">Contactar</a>
+                <a class="btn" href="#proyectos">Ver ejemplo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cardService">
+            <div class="topImg" style="background-image:url('images/service.jpg')"></div>
+            <div class="serviceBody">
+              <div class="name">REDES SOCIALES</div>
+              <div class="desc">
+                Estrategia y contenido con coherencia visual. Tu marca aparece con consistencia y con mensajes alineados a objetivos.
+              </div>
+              <hr class="sep">
+              <ul class="listBul">
+                <li>Estrategia</li>
+                <li>Contenido</li>
+                <li>Consistencia de marca</li>
+              </ul>
+              <div class="ctaRow">
+                <a class="btn btnPrimary" href="#contacto">Contactar</a>
+                <a class="btn" href="#proyectos">Ver portfolio</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cardService">
+            <div class="topImg" style="background-image:url('images/coleccion.jpg')"></div>
+            <div class="serviceBody">
+              <div class="name">MARCA DE ROPA</div>
+              <div class="desc">
+                Estilo y calidad: branding, diseño, presentación de colección y piezas para transformar tu idea en una línea vendible.
+              </div>
+              <hr class="sep">
+              <ul class="listBul">
+                <li>Branding</li>
+                <li>Diseño y materiales</li>
+                <li>Colecciones</li>
+              </ul>
+              <div class="ctaRow">
+                <a class="btn btnGold" href="#ropa">Ir a Ropa</a>
+                <a class="btn" href="#marcas">Ver marcas</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. PROYECTOS Y PORTFOLIO -->
+    <section id="proyectos" class="section">
+      <div class="container">
+        <div class="sectionHead">
+          <h2 class="sectionTitle">Proyectos y portfolio</h2>
+          <p class="sectionLead">
+            Galería profesional con ampliación. Cuando tengas más capturas, se agregan aquí.
+          </p>
+        </div>
+
+        <div class="galleryGrid" id="portfolioGrid">
+          <div class="gItem" tabindex="0" role="button" aria-label="Abrir proyecto Colección" data-modal-image="images/coleccion.jpg" data-modal-title="Colección JR8 / James Rowe">
+            <div class="gBg" style="background-image:url('images/coleccion.jpg')"></div>
+            <div class="cap">
+              <div class="t">DISEÑO & IDENTIDAD</div>
+              <div class="s">Colección 01 - 02</div>
+            </div>
+          </div>
+
+          <div class="gItem" tabindex="0" role="button" aria-label="Abrir proyecto Web" data-modal-image="images/promo.jpg" data-modal-title="Web Corporativa (concepto)">
+            <div class="gBg" style="background-image:url('images/promo.jpg')"></div>
+            <div class="cap">
+              <div class="t">WEB & CONVERSIÓN</div>
+              <div class="s">Layout premium (JR8)</div>
+            </div>
+          </div>
+
+          <div class="gItem" tabindex="0" role="button" aria-label="Abrir proyecto Marca" data-modal-image="images/hero.jpg" data-modal-title="Marca JR8 (estilo editorial)">
+            <div class="gBg" style="background-image:url('images/hero.jpg')"></div>
+            <div class="cap">
+              <div class="t">BRANDING</div>
+              <div class="s">Identidad premium</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. MARCAS Y PROYECTOS -->
+    <section id="marcas" class="section">
+      <div class="container">
+        <div class="sectionHead">
+          <h2 class="sectionTitle">Marcas y proyectos</h2>
+          <p class="sectionLead">
+            Líneas de negocio dentro del sistema visual JR8 / James Rowe.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="panel imgPanel" style="background-image:url('images/coleccion.jpg')">
+            <div class="panelPad">
+              <div class="kicker">COLECCIÓN</div>
+              <h3 class="sectionTitle" style="font-size:22px; margin:10px 0 0;">Colección 01 - 02</h3>
+              <p class="sectionLead" style="margin-top:10px; font-size:15px;">
+                Beige/negro con detalles metálicos y tipografía editorial para una presencia exclusiva.
+              </p>
+              <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+                <a class="btn btnPrimary" href="#ropa">Ir a Ropa</a>
+                <a class="btn" href="#proyectos">Ver portfolio</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panelPad">
+              <div class="kicker">SISTEMA VISUAL</div>
+              <h3 class="sectionTitle" style="font-size:22px; margin:10px 0 0;">JR8</h3>
+              <p class="sectionLead" style="margin-top:10px; font-size:15px;">
+                Negro carbón, plata/blanco metálico y acentos beige: una base coherente para web y ropa.
+              </p>
+              <hr class="sep">
+              <ul class="listBul">
+                <li>Paleta estable para mantener exclusividad.</li>
+                <li>Tipografía editorial y jerarquía clara.</li>
+                <li>Composición premium (sin sensación de plantilla).</li>
+              </ul>
+              <p class="notice" style="margin-top:12px;">
+                Si tienes más sub-marcas, se integran con su propia identidad dentro del sistema.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. TIENDA / ROPA -->
+    <section id="ropa" class="section">
+      <div class="container">
+        <div class="sectionHead">
+          <h2 class="sectionTitle">Ropa</h2>
+          <p class="sectionLead">
+            Checkout seguro (Stripe). Precio fijo: <strong>25,00 €</strong> por camiseta.
+          </p>
+        </div>
+
+        <div class="productsGrid" id="shopGrid">
+          <div class="productCard">
+            <div class="productImg" style="background-image:url('images/product-clasica.jpg')"></div>
+            <div class="productPad">
+              <div class="productTitle">Nº 01 — CLÁSICA</div>
+              <div class="metaRow">
+                <div class="price">25,00 €</div>
+                <div style="color:rgba(233,233,242,.6); font-family:var(--sans); font-size:13px;">Pago seguro</div>
+              </div>
+
+              <button class="btn btnGold" style="width:100%;" onclick="buy('clasica')">
+                Comprar ahora
+              </button>
+              <p class="notice">
+                Este botón está listo para conectarse a Stripe Checkout.
+              </p>
+            </div>
+          </div>
+
+          <div class="productCard">
+            <div class="productImg" style="background-image:url('images/product-coche.jpg')"></div>
+            <div class="productPad">
+              <div class="productTitle">Nº 02 — COCHE</div>
+              <div class="metaRow">
+                <div class="price">25,00 €</div>
+                <div style="color:rgba(233,233,242,.6); font-family:var(--sans); font-size:13px;">Pago seguro</div>
+              </div>
+
+              <button class="btn btnGold" style="width:100%;" onclick="buy('coche')">
+                Comprar ahora
+              </button>
+              <p class="notice">
+                Con Stripe activado y tus Price IDs en backend, funcionará real.
+              </p>
+            </div>
+          </div>
+
+          <div class="productCard">
+            <div class="productImg" style="background-image:url('images/coleccion.jpg')"></div>
+            <div class="productPad">
+              <div class="productTitle">COLECCIÓN — EDICIÓN</div>
+              <div class="metaRow">
+                <div class="price">25,00 €</div>
+                <div style="color:rgba(233,233,242,.6); font-family:var(--sans); font-size:13px;">Checkout</div>
+              </div>
+
+              <button class="btn btnPrimary" style="width:100%;" onclick="buy('coleccion')">
+                Comprar ahora
+              </button>
+              <p class="notice">
+                Si quieres que sea solo catálogo, lo desactivamos y dejamos info.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px;">
+          <div class="panelPad">
+            <div class="kicker">NOTA DE PAGO</div>
+            <p class="sectionLead" style="margin-top:10px; font-size:15px;">
+              Para pagos reales necesitas Stripe en backend (crear Session y redirigir). Este HTML ya trae el front listo y solo faltaría configurar tu servidor/función.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. CONTACTO -->
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="sectionHead">
+          <h2 class="sectionTitle">Contacto</h2>
+          <p class="sectionLead">
+            Cuéntame qué necesitas y prepararemos una propuesta adaptada a tu proyecto.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panelPad">
+            <form id="contactForm" class="formGrid">
+              <div class="field">
+                <label class="label" for="name">Nombre</label>
+                <input class="input" id="name" name="name" type="text" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="email">Email</label>
+                <input class="input" id="email" name="email" type="email" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="phone">Teléfono</label>
+                <input class="input" id="phone" name="phone" type="tel" />
+              </div>
+
+              <div class="field">
+                <label class="label" for="service">Servicio</label>
+                <select class="input" id="service" name="service">
+                  <option>Página web</option>
+                  <option>Redes sociales</option>
+                  <option>Marca de ropa</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="label" for="message">Mensaje</label>
+                <textarea class="textarea" id="message" name="message" required></textarea>
+              </div>
+
+              <button class="btn btnGold" type="submit">
+                Enviar consulta
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footerGrid">
+      <div>
+        <div class="kicker">JR8 · JAMES ROWE</div>
+        <p class="footText">
+          Diseño premium, tecnología y creatividad. Est. 2026.
+        </p>
+      </div>
+
+      <div class="footLinks">
+        <a href="#inicio">Volver arriba</a>
+        <a href="mailto:contacto@jamesrowe.es">Email</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modalRoot"></div>
+
+  <script>
+    function buy(product) {
+      alert("Compra seleccionada: " + product + ". Conecta Stripe Checkout desde el backend.");
+    }
+
+    const modalRoot = document.getElementById("modalRoot");
+
+    function openModal(image, title) {
+      modalRoot.innerHTML = `
+        <div class="modalBackdrop" role="dialog" aria-modal="true" aria-label="${title}">
+          <div class="modal">
+            <div class="modalTop">
+              <div class="kicker">${title}</div>
+              <button class="x" type="button" aria-label="Cerrar">Cerrar</button>
+            </div>
+            <div class="modalBody">
+              <div class="modalImg">
+                <img src="${image}" alt="${title}" />
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const backdrop = modalRoot.querySelector(".modalBackdrop");
+      const closeButton = modalRoot.querySelector(".x");
+
+      closeButton.addEventListener("click", closeModal);
+      backdrop.addEventListener("click", function(event) {
+        if (event.target === backdrop) closeModal();
+      });
+    }
+
+    function closeModal() {
+      modalRoot.innerHTML = "";
+    }
+
+    document.querySelectorAll(".gItem").forEach(function(item) {
+      item.addEventListener("click", function() {
+        openModal(item.dataset.modalImage, item.dataset.modalTitle);
+      });
+
+      item.addEventListener("keydown", function(event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventAction();
+          openModal(item.dataset.modalImage, item.dataset.modalTitle);
+        }
+      });
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") closeModal();
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      alert("Gracias por tu consulta. Te responderemos pronto.");
+      event.currentTarget.reset();
+    });
+  </script>
+</body>
+</html>
